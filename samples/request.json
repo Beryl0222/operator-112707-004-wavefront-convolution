@@ -1,0 +1,91 @@
+{
+  "epochs": [
+    {
+      "id": "e0",
+      "start": 0,
+      "end": 8000,
+      "period": 1000
+    },
+    {
+      "id": "e1",
+      "start": 8000,
+      "end": 28000,
+      "period": 2000
+    }
+  ],
+  "cadence": {
+    "step": 2,
+    "phase": 0,
+    "dilation": 2
+  },
+  "budget": 2048,
+  "streaming": {
+    "budget": 98304,
+    "block": 96
+  },
+  "events": [
+    {
+      "op": "packet",
+      "epoch": "e0",
+      "at": 0,
+      "data": "first"
+    },
+    {
+      "op": "packet",
+      "epoch": "e1",
+      "at": 8000,
+      "data": "second"
+    },
+    {
+      "op": "gap",
+      "interval": [
+        16000,
+        18000
+      ]
+    },
+    {
+      "op": "preview",
+      "interval": [
+        0,
+        24000
+      ]
+    },
+    {
+      "op": "finalize",
+      "watermark": 14000
+    },
+    {
+      "op": "checkpoint"
+    },
+    {
+      "op": "resume"
+    },
+    {
+      "op": "replace",
+      "epoch": "e1",
+      "at": 12000,
+      "data": "replace_a"
+    },
+    {
+      "op": "packet",
+      "epoch": "e1",
+      "at": 18000,
+      "data": "second_tail",
+      "take": 5
+    },
+    {
+      "op": "replace",
+      "epoch": "e1",
+      "at": 22000,
+      "data": "replace_b"
+    },
+    {
+      "op": "end",
+      "time": 28000
+    },
+    {
+      "op": "finalize",
+      "watermark": 34000
+    }
+  ]
+}
